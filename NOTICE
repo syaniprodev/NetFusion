@@ -1,0 +1,14 @@
+NetFusion 1.0.0
+
+This module merges two open-source projects:
+
+* VinNet by Vinzz (https://github.com/Vinzz1234567890/VinNet), Apache License 2.0
+  (see LICENSE). Base module, WebUI, daemon and tweaks. Modified: module id and
+  paths renamed, a "Network" page added, PingPimp backend hooked into service.sh.
+
+* PingPimp by STAN (https://github.com/fuckyoustan/PingPimp), MIT License
+  (see LICENSE-PingPimp-MIT.txt). Ported: sysctl presets, TCP selection, kernel
+  and radio tweak scripts (pimp/sh), Private DNS providers, per-app block/boost rules.
+
+Not ported: PingPimp "Merge" (Wi-Fi + mobile data bonding). It needs an Android
+VpnService and the bundled Go engine, which a root module cannot provide.

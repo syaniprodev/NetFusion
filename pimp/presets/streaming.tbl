@@ -1,0 +1,25 @@
+/proc/sys/net/core/netdev_max_backlog 8192
+/proc/sys/net/core/netdev_budget 8192
+/proc/sys/net/core/netdev_budget_usecs 2000
+/proc/sys/net/core/rmem_default 262144
+/proc/sys/net/core/rmem_max 8388608
+/proc/sys/net/core/wmem_default 262144
+/proc/sys/net/core/wmem_max 8388608
+/proc/sys/net/ipv4/tcp_slow_start_after_idle 0
+/proc/sys/net/ipv4/tcp_moderate_rcvbuf 1
+/proc/sys/net/ipv4/tcp_mtu_probing 1
+/proc/sys/net/ipv4/tcp_rfc1337 1
+/proc/sys/net/ipv4/tcp_fastopen 3
+/proc/sys/net/ipv4/tcp_reordering 3
+/proc/sys/net/ipv4/tcp_ecn 0
+/proc/sys/net/ipv4/tcp_tw_reuse 1
+/proc/sys/net/ipv4/tcp_syn_retries 3
+/proc/sys/net/ipv4/tcp_rmem 4096 87380 8388608
+/proc/sys/net/ipv4/tcp_wmem 4096 65536 4194304
+/proc/sys/net/ipv4/tcp_mem 65536 131072 196608
+/proc/sys/net/ipv4/udp_rmem_min 32768
+/proc/sys/net/ipv4/udp_wmem_min 32768
+/proc/sys/net/ipv4/tcp_notsent_lowat 131072
+/proc/sys/net/ipv4/tcp_max_reordering 200
+/proc/sys/net/ipv4/tcp_adv_win_scale 1
+/proc/sys/net/ipv4/tcp_fin_timeout 20
