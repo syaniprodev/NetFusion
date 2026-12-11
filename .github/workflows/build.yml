@@ -6,6 +6,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y openjdk-17-jdk-headless aapt apksigner zipalign dalvik-exchange android-sdk-platform-23
-      - run: sh build.sh
+      - name: build
+        env:
+          B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYPASS: ${{ secrets.KEYSTORE_PASS }}
+        run: |
+          [ -n "$B64" ] && [ -n "$KEYPASS" ] || { echo "Secret KEYSTORE_B64 / KEYSTORE_PASS belum diisi"; exit 1; }
+          echo "$B64" | base64 -d > "$RUNNER_TEMP/nf.keystore"
+          KEYSTORE="$RUNNER_TEMP/nf.keystore" sh build.sh
       - uses: actions/upload-artifact@v4
         with: { name: NetFusion, path: "out/NetFusion*" }

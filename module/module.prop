@@ -1,8 +1,6 @@
 id=NetFusion
 name=NetFusion
-version=3.0.0
-versionCode=7
+version=3.0.1
+versionCode=8
 author=Based on VinNet by Vinzz (Apache-2.0) and PingPimp by STAN (MIT)
-description=VinNet network tweaks + PingPimp presets, TCP, DNS and per-app rules in one interactive WebUI
-webuiIcon=webroot/assets/VinNetBanner1.webp
-banner=webroot/assets/VinNetBanner1.webp
+description=VinNet network tweaks + PingPimp presets, TCP, DNS and per-app rules with a companion Android app

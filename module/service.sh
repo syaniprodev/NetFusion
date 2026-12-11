@@ -967,6 +967,11 @@ case "${1:-}" in
 esac
 
 until [ "$(resetprop sys.boot_completed)" = "1" ]; do sleep 3; done
+# one retry of the app install that could not happen at flash time
+if [ -f "${0%/*}/.install_app" ]; then
+    rm -f "${0%/*}/.install_app"
+    sh "${0%/*}/installapp.sh" "${0%/*}" > "${0%/*}/install_app.log" 2>&1
+fi
 
 RecordedPID > /dev/null && exit 0
 { echo -1000 > "/proc/$$/oom_score_adj" || echo 0 > "/proc/$$/oom_score_adj"; } 2> /dev/null

@@ -46,11 +46,14 @@ for Old in VinNet; do
 done
 Print "Installing NetFusion (VinNet + PingPimp)..."
 
-# companion app (replaces the WebUI)
-cp "$MODPATH/NetFusion.apk" /data/local/tmp/NetFusion.apk
-if pm install -r /data/local/tmp/NetFusion.apk > /dev/null 2>&1 || { pm uninstall com.netfusion.app > /dev/null 2>&1; pm install /data/local/tmp/NetFusion.apk > /dev/null 2>&1; }; then
+# companion app: install now, or at the next boot if that is not possible
+if ! command -v pm > /dev/null 2>&1; then
+    touch "$MODPATH/.install_app"
+    ui_print "- pm tidak ada, app dipasang setelah boot."
+elif Out=$(sh "$MODPATH/installapp.sh" "$MODPATH"); then
     ui_print "- App NetFusion terpasang. Beri izin root di root manager."
 else
-    ui_print "! App gagal dipasang. Ekstrak NetFusion.apk dari zip modul lalu pasang manual."
+    touch "$MODPATH/.install_app"
+    ui_print "! App gagal dipasang: $Out"
+    ui_print "! Dicoba lagi setelah boot."
 fi
-rm -f /data/local/tmp/NetFusion.apk
