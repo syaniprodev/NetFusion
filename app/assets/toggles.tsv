@@ -1,0 +1,12 @@
+ipv6	Matikan IPv6	Hanya IPv4. Pengalihan langsung bisa memutus sambungan sebentar (mode pesawat). Ditolak di operator IPv6-only.
+ipv6opt	Optimasi IPv6	Perbesar cache NDP dan percepat dapat alamat setelah ganti jaringan. Tidak bisa bareng Matikan IPv6.
+nic	Matikan NIC Offloading	Matikan GRO/GSO supaya paket ditangani satu per satu.
+irq	IRQ Affinity	Pin interrupt jaringan ke core besar. Dilewati bila irqbalance vendor yang mengatur.
+ksoft	Prioritas ksoftirqd	Naikkan prioritas thread kernel penanganan interrupt jaringan.
+wifips	Wi-Fi Low Jitter	Matikan Wi-Fi power save lewat driver (iw). Tujuannya sama dengan Paksa Low Latency Mode, pakai salah satu sudah cukup.
+conntrack	Tabel ConnTrack	Gandakan tabel pelacakan koneksi. Timeout tetap bawaan kernel.
+tc	Traffic Control	CAKE (atau fq_codel) di interface yang membawa trafik. Aturan Boost per aplikasi baru berefek di HP kalau ini nyala.
+netstate	Network State Hening	Hentikan scan Wi-Fi terus-menerus, log verbose Wi-Fi, dan statistik jaringan.
+saver	Data Saver	Batasi data latar belakang dan batasi unduhan sekitar 8 Mbit/s (Android 13+). Matikan saat butuh kecepatan penuh.
+rps	RPS/XPS Steering	Sebar pemrosesan paket ke semua core CPU.
+radio	Prioritas Radio Daemon	Naikkan prioritas rild dan netd.
